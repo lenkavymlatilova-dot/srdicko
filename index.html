@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Srdíčko – seznamka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="logo">Srdíčko</span>
+    <nav id="nav" hidden>
+      <button data-view="discover" class="active">Objevovat</button>
+      <button data-view="matches">Shody</button>
+      <button id="logout">Odhlásit</button>
+    </nav>
+  </header>
+
+  <!-- Přihlášení / registrace -->
+  <section id="auth" class="view">
+    <h1>Najdi někoho, s kým si budeš rozumět</h1>
+    <div class="tabs">
+      <button class="tab active" data-form="loginForm">Přihlásit se</button>
+      <button class="tab" data-form="registerForm">Vytvořit účet</button>
+    </div>
+
+    <form id="loginForm" class="form">
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Heslo<input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="error" role="alert"></p>
+      <button class="primary">Přihlásit se</button>
+    </form>
+
+    <form id="registerForm" class="form" hidden>
+      <label class="photo-pick">
+        <img id="preview" alt="" hidden>
+        <span id="previewText">Přidat fotku</span>
+        <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required>
+      </label>
+      <label>Jméno<input name="name" maxlength="40" required></label>
+      <div class="row">
+        <label>Věk<input type="number" name="age" min="18" max="99" required></label>
+        <label>Město<input name="city" maxlength="60"></label>
+      </div>
+      <label>O mně<textarea name="bio" rows="3" maxlength="400" placeholder="Pár vět o tobě"></textarea></label>
+      <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+      <label>Heslo (aspoň 8 znaků)<input type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+      <label class="check"><input type="checkbox" required> Je mi 18 let nebo více</label>
+      <p class="error" role="alert"></p>
+      <button class="primary">Vytvořit účet</button>
+    </form>
+  </section>
+
+  <!-- Objevování -->
+  <section id="discover" class="view" hidden>
+    <div class="stack" id="stack"></div>
+    <div class="empty" id="empty" hidden>
+      <h2>Zatím je to všechno</h2>
+      <p>Nové profily se objeví, jakmile se zaregistrují další lidé.</p>
+      <button class="primary" id="reload">Zkusit znovu</button>
+    </div>
+    <div class="actions" id="actions">
+      <button class="round nope" id="btnNope" aria-label="Nelíbí se mi">✕</button>
+      <button class="round like" id="btnLike" aria-label="Líbí se mi">♥</button>
+    </div>
+  </section>
+
+  <!-- Shody -->
+  <section id="matches" class="view" hidden>
+    <h2>Tvoje shody</h2>
+    <ul id="matchList" class="list"></ul>
+    <p id="noMatches" class="muted">Zatím žádná shoda. Dej pár srdíček.</p>
+  </section>
+
+  <!-- Chat -->
+  <section id="chat" class="view" hidden>
+    <div class="chat-head">
+      <button id="backToMatches" aria-label="Zpět">←</button>
+      <img id="chatPhoto" alt="">
+      <strong id="chatName"></strong>
+    </div>
+    <div class="messages" id="messages"></div>
+    <form id="chatForm" class="chat-form">
+      <input name="text" maxlength="1000" placeholder="Napiš zprávu" autocomplete="off" required>
+      <button class="primary">Poslat</button>
+    </form>
+  </section>
+
+  <div class="modal" id="matchModal" hidden>
+    <div class="modal-box">
+      <img id="matchPhoto" alt="">
+      <h2>Je to shoda!</h2>
+      <p id="matchText"></p>
+      <button class="primary" id="matchWrite">Napsat zprávu</button>
+      <button class="link" id="matchClose">Pokračovat v prohlížení</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
